@@ -252,13 +252,20 @@ main {
 
 .kopp {
     background-image: url("./banner-01.jpg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     width: 600px;
     max-width: 370px;
     height: 230px;
     border-radius: 16px;
     padding: 24px;
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    justify-content: space-between;
+    gap: 10px 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     position: relative;
     overflow: hidden;
@@ -1107,6 +1114,33 @@ main {
 
 
 
+
+
+
+
+
+@media (max-width: 1200px) {
+    .navbar, nav {
+        width: 95%;
+        margin-left: 2.5%;
+    }
+    
+    .katta.main {
+        width: 95%;
+        margin-left: 2.5%;
+    }
+    
+    .meva {
+        margin-left: 2.5%;
+        max-width: 95%;
+    }
+    
+    .kotta-main {
+        margin-left: 2.5%;
+        max-width: 95%;
+    }
+}
+
 @media (max-width: 1024px) {
     header {
         padding: 10px 30px;
@@ -1116,36 +1150,66 @@ main {
         width: 100%;
         margin-left: 0;
         padding: 15px 30px;
+        flex-wrap: wrap;
+        gap: 15px;
     }
     
     .navbar input[type="text"] {
-        min-width: 300px;
+        order: 3;
+        width: 100%;
+        margin: 10px 0 0 0;
     }
     
     nav {
         width: 100%;
         margin-left: 0;
-        padding: 12px 20px;
+        padding: 10px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
     
     nav a {
-        margin: 0 12px;
+        margin: 5px 10px;
         font-size: 13px;
     }
     
     .katta.main {
-        width: 100%;
-        margin-left: 0;
+        flex-direction: column;
         padding: 40px 30px;
+        margin-left: 0;
+        gap: 30px;
+    }
+    
+    aside {
+        width: 100%;
+    }
+    
+    aside ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    aside ul li {
+        padding: 8px 15px;
+        border: 1px solid #f0f0f0;
+        border-radius: 6px;
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
     }
     
     .chap-rasm {
-        padding: 30px;
-        height: 400px;
+        flex-direction: column;
+        height: auto;
+        padding: 40px 30px;
+        text-align: center;
+        background-position: center;
     }
     
-    .rasm-text h2 {
-        font-size: 24px;
+    .rasm-text {
+        max-width: 100%;
+        margin-bottom: 30px;
     }
     
     .rasm img {
@@ -1155,52 +1219,52 @@ main {
     .cart {
         margin: 40px 30px;
         flex-wrap: wrap;
+        justify-content: center;
     }
     
     .cartt {
-        flex: 1 1 calc(50% - 20px);
-        min-width: 180px;
+        flex: 0 0 calc(50% - 20px);
+        min-width: 250px;
     }
     
     .carttt {
+        flex-direction: column;
         padding: 40px 30px;
+        gap: 30px;
     }
     
     .kopp {
         width: 100%;
         max-width: 100%;
+        height: 200px;
     }
     
     .catalog {
-        margin-left: 0;
-        transform: none;
-        width: 100%;
-        padding: 40px 5%;
+        padding: 40px 30px;
         flex-wrap: wrap;
         justify-content: center;
     }
     
     .kichik-katalog {
-        width: calc(33.33% - 15px);
-        margin-bottom: 20px;
+        flex: 0 0 calc(33.33% - 15px);
+        min-width: 200px;
     }
     
     .kikitmain {
         grid-template-columns: repeat(3, 1fr);
-        padding: 40px 5%;
+        padding: 40px 30px;
     }
     
     .meva {
         grid-template-columns: repeat(3, 1fr);
-        gap: 40px;
+        gap: 30px;
         padding: 30px;
         margin-left: 0;
-        max-width: 100%;
     }
     
     .kichik-meva {
+        width: 100%;
         flex-direction: column;
-        width: auto;
         text-align: center;
         padding: 25px;
     }
@@ -1215,9 +1279,9 @@ main {
     }
     
     .kotta-main {
+        flex-direction: column;
         margin-left: 0;
         padding: 40px 30px;
-        gap: 25px;
     }
     
     .kotta-cart {
@@ -1225,181 +1289,127 @@ main {
         padding: 35px;
     }
     
-    .kotta-cart h1 {
-        font-size: 28px;
-        max-width: 350px;
-    }
-    
     .products-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 25px;
         padding: 30px;
     }
     
-    .promo-banner {
-        height: 200px;
-    }
-    
     .persons {
         grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-        padding: 40px 30px;
-        margin-top: 40px;
-    }
-    
-    .footer-top {
         padding: 40px 30px;
     }
     
     .footer-middle {
         grid-template-columns: repeat(3, 1fr);
-        gap: 35px;
-        padding: 50px 30px;
-    }
-    
-    .footer-bottom {
-        padding: 25px 30px;
     }
 }
-@media (min-width: 1025px) {
-    .navbar {
-        max-width: 1250px;
-        margin: 0 auto;
+
+@media (max-width: 1000px) {
+    .kikitmain {
+        grid-template-columns: repeat(3, 1fr);
     }
     
-    nav {
-        max-width: 1250px;
-        margin: 5px auto;
-    }
-    
-    .katta.main {
-        max-width: 1300px;
-        margin: 0 auto;
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
     
     .catalog {
-        max-width: 1300px;
-        margin: 0 auto;
+        gap: 20px;
     }
     
-    .meva {
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-    
-    .kotta-main {
-        max-width: 1300px;
-        margin: 40px auto;
-    }
-    
-    .products-grid {
-        max-width: 1300px;
-    }
-    
-    .persons {
-        max-width: 1300px;
-    }
-    
-    .footer-top,
-    .footer-middle,
-    .footer-bottom {
-        max-width: 1300px;
-        margin: 0 auto;
+    .kichik-katalog {
+        flex: 0 0 calc(33.33% - 14px);
+        min-width: 180px;
     }
 }
 
-@media (max-width: 1024px) and (min-width: 900px) {
-    .kikitmain {
-        grid-template-columns: repeat(4, 1fr);
-    }
-    
-    .products-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-    
-    .persons {
-        grid-template-columns: repeat(4, 1fr);
-    }
-    
-    .footer-middle {
-        grid-template-columns: repeat(5, 1fr);
-    }
-}
-
-@media (max-width: 1024px) and (max-width: 900px) {
-    .kikitmain {
-        grid-template-columns: repeat(3, 1fr);
-    }
-    
-    .products-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-    
-    .persons {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .footer-middle {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-
-
-@media (max-width: 700px) {
+@media (max-width: 900px) {
     header {
-        padding: 10px 20px;
         flex-direction: column;
         gap: 10px;
         text-align: center;
     }
     
+    header .chap, header .ong {
+        justify-content: center;
+    }
+    
     .navbar {
-        flex-direction: column;
-        width: auto;
-        margin-left: 0;
         padding: 15px 20px;
+    }
+    
+    .nav-ong {
+        display: flex;
         gap: 15px;
     }
     
-    .navbar input[type="text"] {
-        margin: 10px 0;
-        width: 100%;
+    .cartt {
+        flex: 0 0 calc(50% - 15px);
+        min-width: 200px;
+        padding: 20px;
     }
     
-    nav {
-        width: auto;
-        margin-left: 0;
-        flex-wrap: wrap;
-        padding: 10px;
-    }
-    
-    nav a {
-        margin: 5px 10px;
-        font-size: 13px;
-    }
-    
-    .katta.main {
-        flex-direction: column;
-        padding: 30px 20px;
-        margin-left: 0;
+    .kikitmain {
+        grid-template-columns: repeat(2, 1fr);
         gap: 20px;
     }
     
-    aside {
-        width: 100%;
+    .meva {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
     }
     
-    .chap-rasm {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .persons {
+        gap: 20px;
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 850px) {
+    .navbar {
         flex-direction: column;
-        height: auto;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .nav-logo, .nav-ong {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-ong a {
+        margin: 0 10px;
+    }
+    
+    .catalog {
         padding: 30px 20px;
     }
     
-    .rasm-text {
-        max-width: 100%;
-        text-align: center;
-        margin-bottom: 30px;
+    .kichik-katalog {
+        flex: 0 0 calc(50% - 15px);
+    }
+    
+    .footer-middle {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+@media (max-width: 800px) {
+    .katta.main {
+        padding: 30px 20px;
+    }
+    
+    .chap-rasm {
+        padding: 30px 20px;
+    }
+    
+    .rasm-text h2 {
+        font-size: 24px;
     }
     
     .rasm img {
@@ -1408,83 +1418,67 @@ main {
     
     .cart {
         margin: 30px 20px;
-        flex-direction: column;
+        gap: 15px;
     }
     
     .cartt {
-        min-width: 100%;
+        flex: 0 0 100%;
+        max-width: 300px;
     }
     
-    .carttt {
-        flex-direction: column;
-        padding: 30px 20px;
-        gap: 20px;
+    .kotta-cart h1 {
+        font-size: 28px;
     }
     
-    .kopp {
-        width: 100%;
-        max-width: 100%;
-    }
-    
-    .catalog {
-        margin-left: 0;
-        transform: none;
-        padding: 30px 20px;
-        flex-wrap: wrap;
-    }
-    
-    .kichik-katalog {
-        width: calc(50% - 11px);
-    }
-    
-    .kikitmain {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 30px 20px;
-    }
-    
-    .meva {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-        padding: 20px;
-        margin-left: 0;
-    }
-    
-    .kichik-meva {
-        flex-direction: column;
-        width: auto;
-        text-align: center;
-    }
-    
-    .kotta-main {
-        flex-direction: column;
-        margin-left: 0;
-        padding: 30px 20px;
-    }
-    
-    .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 20px;
-    }
-    
-    .persons {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 20px;
-    }
-    
-    .footer-middle {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 40px 20px;
+    .kotta-cart button {
+        padding: 12px 28px;
+        font-size: 14px;
     }
 }
 
-@media (max-width: 500px) {
-    header {
-        font-size: 12px;
-        padding: 8px 15px;
+@media (max-width: 750px) {
+    .kikitmain {
+        padding: 30px 20px;
     }
     
-    header .chap p {
-        margin-right: 10px;
+    .mainnn {
+        height: 400px;
+    }
+    
+    .mainnn h1 {
+        font-size: 17px;
+        margin-top: -200px;
+    }
+    
+    .mainnn p {
+        margin-top: -210px;
+    }
+    
+    .btn {
+        top: -180px;
+    }
+    
+    .products-grid {
+        padding: 25px 20px;
+    }
+    
+    .promo-banner {
+        height: 200px;
+    }
+    
+    .promo-banner h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+    
+    .navbar {
+        padding: 12px 15px;
     }
     
     .navbar .nav-logo img {
@@ -1492,42 +1486,54 @@ main {
     }
     
     nav {
-        padding: 8px 5px;
+        padding: 8px 10px;
     }
     
     nav a {
         font-size: 12px;
-        margin: 0 8px;
+        margin: 3px 8px;
     }
     
-    .katta.main {
-        padding: 20px 15px;
+    aside ul li {
+        flex: 0 0 calc(33.33% - 10px);
+        min-width: 100px;
+        font-size: 13px;
     }
     
     .rasm-text h2 {
         font-size: 22px;
     }
     
-    .cart {
-        margin: 20px 15px;
-        gap: 15px;
+    .rasm-text p {
+        font-size: 14px;
     }
     
-    .cartt {
+    .rasm img {
+        width: 220px;
+    }
+    
+    .cartt h4 {
+        font-size: 15px;
+    }
+    
+    .kopp {
+        height: 180px;
         padding: 20px;
     }
     
-    .catalog {
-        padding: 20px 15px;
+    .kam h1 {
+        font-size: 20px;
     }
     
-    .kichik-katalog {
-        width: 100%;
+    .kam button {
+        padding: 8px 15px;
+        font-size: 13px;
     }
-    
+}
+
+@media (max-width: 650px) {
     .kikitmain {
         grid-template-columns: 1fr;
-        padding: 20px 15px;
     }
     
     .meva {
@@ -1535,45 +1541,208 @@ main {
         gap: 20px;
     }
     
+    .kichik-meva {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
     .products-grid {
         grid-template-columns: 1fr;
+    }
+    
+    .product-card {
+        max-width: 350px;
+        margin: 0 auto;
+    }
+    
+    .persons {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 30px auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .catalog {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .kichik-katalog {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .kotta-cart {
+        min-height: 280px;
+        padding: 30px;
+    }
+    
+    .kotta-cart h1 {
+        font-size: 24px;
+    }
+    
+    .footer-top {
+        padding: 30px 20px;
+    }
+    
+    .footer-middle {
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    header .chap p {
+        display: block;
+        margin: 5px 0;
+    }
+    
+    header .ong {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-ong {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-ong a {
+        margin: 5px 10px;
+    }
+    
+    .rasm-text button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .cartt {
+        padding: 15px;
+    }
+    
+    .kopp {
+        height: 160px;
+    }
+    
+    .kam h1 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+    .navbar input[type="text"] {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .katta.main {
+        padding: 20px 15px;
+    }
+    
+    main {
+        padding: 20px;
+    }
+    
+    .chap-rasm {
+        padding: 20px 15px;
+    }
+    
+    .rasm-text h2 {
+        font-size: 20px;
+    }
+    
+    .rasm img {
+        width: 180px;
+    }
+    
+    .cart {
+        margin: 20px 15px;
+    }
+    
+    .carttt {
+        padding: 20px 15px;
+    }
+    
+    .kikitmain {
+        padding: 20px 15px;
+        gap: 15px;
+    }
+    
+    .mainnn {
+        height: 350px;
+        padding: 20px;
+    }
+    
+    .mainnn h1 {
+        font-size: 16px;
+        margin-top: -150px;
+    }
+    
+    .mainnn p {
+        margin-top: -160px;
+    }
+    
+    .btn {
+        top: -140px;
+    }
+}
+
+@media (max-width: 450px) {
+    aside ul li {
+        flex: 0 0 calc(50% - 10px);
+    }
+    
+    .rasm-text h2 {
+        font-size: 18px;
+    }
+    
+    .rasm-text p {
+        font-size: 13px;
+    }
+    
+    .kichik-meva {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .kichik-meva img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .kichik-meva button {
+        width: 80px;
+        padding: 8px 0;
+        font-size: 13px;
+    }
+    
+    .kotta-cart {
+        padding: 25px;
+        min-height: 250px;
+    }
+    
+    .kotta-cart h1 {
+        font-size: 22px;
+    }
+    
+    .kotta-cart button {
+        padding: 10px 20px;
+        font-size: 13px;
     }
     
     .promo-banner {
         height: 180px;
     }
     
-    .banner-content {
-        padding: 15px;
-    }
-    
-    .badge {
-        padding: 5px 12px;
-        font-size: 11px;
-    }
-    
     .promo-banner h2 {
         font-size: 20px;
     }
     
-    .persons {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 20px 15px;
-    }
-    
-    .person {
-        padding: 20px;
-    }
-    
-    .footer-top {
-        padding: 30px 15px;
-    }
-    
-    .footer-middle {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 30px 15px;
+    .promo-banner button {
+        padding: 10px 20px;
+        font-size: 14px;
     }
     
     .newsletter-form {
@@ -1588,34 +1757,13 @@ main {
     .newsletter-form button {
         border-radius: 6px;
     }
-    
-    .footer-bottom {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px 15px;
-        text-align: center;
-    }
 }
 
-@media (max-width: 350px) {
-    header {
-        padding: 5px 10px;
-        font-size: 11px;
-    }
-    
-    .navbar {
-        padding: 10px 15px;
-    }
-    
-    .navbar input[type="text"] {
-        font-size: 13px;
-        padding: 8px 12px;
-    }
-    
+@media (max-width: 400px) {
     nav {
         flex-direction: column;
-        gap: 8px;
         align-items: center;
+        gap: 8px;
     }
     
     nav a {
@@ -1623,87 +1771,45 @@ main {
     }
     
     .rasm-text h2 {
-        font-size: 18px;
-    }
-    
-    .rasm-text p {
-        font-size: 14px;
-    }
-    
-    .rasm-text button {
-        padding: 10px 20px;
-        font-size: 14px;
-    }
-    
-    .rasm img {
-        width: 200px;
-    }
-    
-    .cartt h4 {
-        font-size: 15px;
-    }
-    
-    .cartt p {
-        font-size: 13px;
-    }
-    
-    .kopp {
-        height: 200px;
-        padding: 20px;
-    }
-    
-    .kam h1 {
-        font-size: 18px;
-    }
-    
-    .mainnn {
-        height: 350px;
-    }
-    
-    .mainnn h1 {
         font-size: 16px;
     }
     
-    .btn {
-        top: -150px;
-    }
-    
-    .kichik-meva {
-        padding: 15px;
-        gap: 15px;
-    }
-    
-    .kichik-meva img {
-        width: 120px;
-        height: 120px;
-    }
-    
-    .kichik-meva h1 {
-        font-size: 15px;
-    }
-    
-    .kichik-meva button {
-        width: 80px;
-        padding: 8px 0;
+    .rasm-text button {
+        padding: 8px 16px;
         font-size: 13px;
     }
     
-    .kotta-cart {
-        padding: 30px;
-        min-height: 300px;
+    .rasm img {
+        width: 150px;
     }
     
-    .kotta-cart h1 {
-        font-size: 24px;
+    .cartt {
+        padding: 12px;
     }
     
-    .kotta-cart button {
-        padding: 12px 24px;
+    .cartt h4 {
         font-size: 14px;
     }
     
-    .person h1 {
-        font-size: 20px;
+    .cartt p {
+        font-size: 12px;
+    }
+    
+    .kopp {
+        height: 140px;
+        padding: 15px;
+    }
+    
+    .kam h1 {
+        font-size: 16px;
+    }
+    
+    .kam p {
+        font-size: 12px;
+    }
+    
+    .person {
+        padding: 20px 15px;
     }
     
     .person img {
@@ -1711,58 +1817,176 @@ main {
         height: 80px;
     }
     
+    .person h1 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 350px) {
+    header {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+    
+    header select {
+        padding: 3px;
+        font-size: 11px;
+    }
+    
+    .navbar {
+        padding: 10px 10px;
+    }
+    
+    .navbar input[type="text"] {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    .nav-ong a {
+        font-size: 12px;
+        margin: 3px 5px;
+    }
+    
+    .katta.main {
+        padding: 15px 10px;
+        gap: 15px;
+    }
+    
+    aside ul li {
+        flex: 0 0 100%;
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+    
+    main {
+        padding: 15px;
+    }
+    
+    .rasm-text h2 {
+        font-size: 14px;
+    }
+    
+    .rasm-text p {
+        font-size: 12px;
+    }
+    
+    .rasm img {
+        width: 130px;
+    }
+    
+    .cart {
+        margin: 15px 10px;
+        gap: 10px;
+    }
+    
+    .kikitmain {
+        padding: 15px 10px;
+    }
+    
+    .mainnn {
+        height: 300px;
+        padding: 15px;
+    }
+    
+    .mainnn h1 {
+        font-size: 14px;
+        margin-top: -120px;
+    }
+    
+    .mainnn p {
+        font-size: 12px;
+        margin-top: -130px;
+    }
+    
+    .mainnn button {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+    
+    .btn {
+        top: -110px;
+    }
+}
+
+@media (max-width: 300px) {
+    .navbar .nav-logo img {
+        height: 35px;
+    }
+    
+    .rasm-text h2 {
+        font-size: 12px;
+    }
+    
+    .rasm-text button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .rasm img {
+        width: 100px;
+    }
+    
+    .cartt {
+        padding: 10px;
+    }
+    
+    .kotta-cart {
+        padding: 20px;
+        min-height: 220px;
+    }
+    
+    .kotta-cart h1 {
+        font-size: 18px;
+    }
+    
+    .person h1 {
+        font-size: 18px;
+    }
+    
+    .person img {
+        width: 70px;
+        height: 70px;
+    }
+    
     .footer-column h4 {
         font-size: 16px;
     }
     
     .footer-links a {
-        font-size: 13px;
-    }
-    
-    .app-btn {
-        padding: 10px;
-        font-size: 14px;
-    }
-    
-    .social-icon {
-        width: 28px;
-        height: 28px;
+        font-size: 12px;
     }
 }
 
-@media (min-width: 701px) {
-    .katta.main {
-        max-width: 1200px;
-        margin: 0 auto;
+
+
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 576px) { .container { max-width: 540px; } }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 992px) { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+
+body {
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    .mobile-hidden {
+        display: none;
     }
     
-    .navbar {
-        margin: 0 auto;
-    }
-    
-    nav {
-        margin: 0 auto;
-        margin-top: 5px;
-    }
-    
-    .catalog {
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-    
-    .meva {
-        margin: 0 auto;
-    }
-    
-    .kotta-main {
-        margin: 0 auto;
-    }
-    
-    .products-grid {
-        margin: 40px auto;
-    }
-    
-    .persons {
-        margin: 60px auto;
+    .mobile-menu-button {
+        display: block;
     }
 }
